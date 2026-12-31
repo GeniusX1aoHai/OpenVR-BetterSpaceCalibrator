@@ -9,7 +9,7 @@
 
 **1.5.1-ac.3 · 社区测试版**　基于 [Hyblocker v1.5.1](https://github.com/hyblocker/OpenVR-SpaceCalibrator/releases/tag/v1.5.1)，移植 [F-19-F](https://github.com/F-19-F/OpenVR-SpaceCalibrator/tree/1.5.2-chaperone) 的房间对齐思路。
 
-使用 SLAM 头显配合 Lighthouse 手柄和追踪器时，头显重新定位后，设备可能已经校准，SteamVR 的导护墙却还在旧位置。本版把你核对过的房间保存在目标追踪空间中；下次校准时，按新的追踪变换恢复房间原点、方向和边界。**不读取或改写头显原生 Guardian，也不自动绘制新边界。**
+使用 SLAM 头显配合 Lighthouse 手柄和追踪器时，头显重新定位后，设备可能已经校准，SteamVR 的导护墙却还在旧位置。该分支把你核对过的房间保存在目标追踪空间中；下次校准时，按新的追踪变换恢复房间原点、方向和边界。**不读取或改写头显原生 Guardian，也不自动绘制新边界。**
 
 > [!WARNING]
 > 本软件会修改正在使用的 SteamVR 站立原点、导护墙和活动区。保持头显原生安全边界开启。校准及等待期间请留在安全位置，核对现实墙壁和地板后再移动。移动基站或换房间后先关闭自动对齐，再重新设置、核对和保存房间。不要把本软件当作唯一的安全措施。

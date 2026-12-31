@@ -1,0 +1,14 @@
+﻿Space Calibrator · Auto Chaperone 1.5.1-ac.3 | 非官方实机测试版 / Unofficial test build
+
+1. 请先留好原安装包及校准、SteamVR 房间备份。退出 SteamVR，手动卸载其他 Space Calibrator 版本，不要并用。无需卸载 Virtual Desktop、OpenHouse 或 OVRAS。运行本版安装包后启动 SteamVR，确认只启用一个 Space Calibrator 驱动。首次使用不自动导入其他分支的旧配置。
+2. 先保持头显自身的安全边界可用。清空周围障碍，原地核对 SteamVR 房间边界。没有墙时先在 OVRAS 启用导护，再运行 SteamVR 房间设置。软件不会读取或改写 PICO/Meta 的 Guardian。
+3. 选参考空间的头显与目标空间的头顶 Tracker，启动持续校准；或使用手动单次校准。第一次校准优先只开头顶 Tracker。确认校准有效、房间和地板正确后，在「持续校准 → 状态」或「校准」页中点击「保存房间」，再按需开启「自动对齐」。在「设置 → 通用」中选择语言和等待时间。第一次保存不会修改实时房间。
+4. 稳定等待默认 2 秒，可设为 0–10 秒。单次校准和立即应用不等待。自动开关默认关闭，已启用时旧版自动粘贴暂停。等待期间导护可能不准确，请留在安全位置。非 1 倍缩放、追踪丢失、边界为空或未验证的房间不自动写入。
+5. 所有写入以保存的房间为准，可能重置 Space Drag 和 Standable 高度修正。对齐后再调整，或确认正确后重新保存。基站移动、换房间或换追踪系统时请先关闭自动功能，重新核对并保存。不要把此测试版当作唯一安全措施。
+6. 恢复备份可恢复上一次实际写入前的房间，并关闭自动对齐。备份只覆盖墙、活动区、站立原点，不是全量 SteamVR 配置备份。若还原失败，立即停止移动，退出并重做 SteamVR 房间设置。卸载前请先恢复需要的房间，退出 SteamVR，再从 Windows 已安装的应用卸载。本版不会自动重装旧版，个人设置会保留。
+
+Back up your old installer, calibration and SteamVR room. Close SteamVR and remove any other Space Calibrator edition. Install this package and verify only one calibration driver is active. This is a separate profile, not a patch. Keep the headset safety system on and verify real walls in a clear area. Use SteamVR Room Setup if there are no walls. It does not read or change the headset Guardian.
+Calibrate first (headset as reference and fixed tracker as target, or one-shot). Check the physical room and floor. Use Save room on Calibration or Continuous Calibration > Status. Enable Auto-align if desired. Set the language and delay under Settings > General. Default delay is 2 s (0–10); manual apply and one-shot do not wait. Stay stationary until verified. No scaled spaces. Recheck after changing rooms or base stations. Applying a room may replace Space Drag and floor offsets. Restore backup reverts the last room write and disables automatic alignment. It is not a complete SteamVR backup. Stop moving if verification fails. Restore before uninstalling; close SteamVR and uninstall in Windows. Preferences remain. Never rely on test software as your sole safety boundary.
+
+提示：安装可能会唤起 SteamVR。若状态窗口超时，请正常退出后从常用串流软件重新启动。安装包未签名，只从你信任的发布来源下载。
+Installation may start SteamVR. If it times out, exit normally and restart from your usual streaming app. This installer is unsigned; use a trusted release source.

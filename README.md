@@ -27,9 +27,9 @@
 
 优化ui设计，支持简体中文、English 和跟随系统。单次校准和持续校准共用固定分组设置；持续校准的 **状态** 页可以直接操作房间，**图表** 页可以查看位置误差、偏移和抖动。
 
+<img width="1192" height="791" alt="屏幕截图 2026-12-31 141501" src="https://github.com/user-attachments/assets/b5f93b55-2739-490e-9202-9b2d04d9e30f" />
 <img width="1188" height="790" alt="屏幕截图 2026-12-31 141434" src="https://github.com/user-attachments/assets/d01032f7-9af9-47ef-a27b-0dcf0f255f24" />
 <img width="1190" height="786" alt="屏幕截图 2026-12-31 141451" src="https://github.com/user-attachments/assets/0fdb8289-e260-43de-9cfc-9b168e44c81b" />
-<img width="1188" height="790" alt="屏幕截图 2026-12-31 141434" src="https://github.com/user-attachments/assets/13b981c7-68b7-4a6f-9813-03870acce337" />
 
 ## 安装
 

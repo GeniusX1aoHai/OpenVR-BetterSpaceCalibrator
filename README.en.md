@@ -27,9 +27,9 @@ Clicking **Save room** records the boundary shape and play area size, and calcul
 
 The UI has been improved and supports Simplified Chinese, English and the system default. One-shot and continuous calibration share a fixed, grouped settings view. In continuous mode, the **Status** page can directly control the room, and the **Graphs** page shows position error, offset and jitter.
 
-<img width="1192" height="791" alt="Screenshot 2026-12-31 141501" src="https://github.com/user-attachments/assets/b5f93b55-2739-490e-9202-9b2d04d9e30f" />
-<img width="1188" height="790" alt="Screenshot 2026-12-31 141434" src="https://github.com/user-attachments/assets/d01032f7-9af9-47ef-a27b-0dcf0f255f24" />
-<img width="1190" height="786" alt="Screenshot 2026-12-31 141451" src="https://github.com/user-attachments/assets/0fdb8289-e260-43de-9cfc-9b168e44c81b" />
+<img width="1188" height="787" alt="屏幕截图 2026-12-31 143411" src="https://github.com/user-attachments/assets/fe171ea3-0458-4d82-8ee9-ff49a2abc2e7" />
+<img width="1191" height="788" alt="屏幕截图 2026-12-31 143419" src="https://github.com/user-attachments/assets/38965310-0a47-4c1f-bf35-962e10ebc5c7" />
+
 
 ## Install
 
@@ -74,8 +74,6 @@ After saving the room, you can enable **Auto-align**. A successful one-shot cali
 - Currently only **1× playspace scale** is supported. Losing tracking cancels a pending automatic update. Before changing rooms, moving base stations or rerunning Room Setup, turn off Auto-align first, recheck and save a new reference.
 
 ### AutoChaperone compatibility with Standable, OVR Advanced Settings and similar software
-
-<img width="1197" height="797" alt="Screenshot 2026-12-31 141427" src="https://github.com/user-attachments/assets/5f06386b-12ed-4709-b09f-dd4d9ce723f7" />
 
 Applying the room again may overwrite Standable's floor height correction, and may also pull back an OVR Advanced Settings Space Drag offset. **We recommend keeping continuous device calibration on, turning off room Auto-align, applying the room manually once, then adjusting the floor or dragging your space.** These two calibrations do not need to be toggled together.
 

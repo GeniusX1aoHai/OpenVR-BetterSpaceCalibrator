@@ -75,8 +75,7 @@
 
 ### AutoChaperone 对Standable 或 OVR Advanced Settings等软件的兼容性
 
-AutoChaperone<img width="1197" height="797" alt="屏幕截图 2026-12-31 141427" src="https://github.com/user-attachments/assets/5f06386b-12ed-4709-b09f-dd4d9ce723f7" />
-再次应用房间可能覆盖 Standable 的地板高度修正，也可能把 OVR Advanced Settings 的 Space Drag 偏移拉回去。**建议保留设备持续校准，关闭房间自动对齐，先手动应用一次房间，再调地板或拖动空间。** 这两种校准不必一起开关。
+AutoChaperone再次应用房间可能覆盖 Standable 的地板高度修正，也可能把 OVR Advanced Settings 的 Space Drag 偏移拉回去。**建议保留设备持续校准，关闭房间自动对齐，先手动应用一次房间，再调地板或拖动空间。** 这两种校准不必一起开关。
 
 ## 如何恢复
 

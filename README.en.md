@@ -1,41 +1,41 @@
 <div align="center">
   <img src="docs/mark.svg" width="76" alt="Auto Chaperone">
   <h1>Space Calibrator · Auto Chaperone</h1>
-  <p>Align your SteamVR room and Lighthouse devices together.</p>
-  <p><a href="README.md">简体中文</a> · <b>English</b>　/　<a href="https://github.com/GeniusX1aoHai/OpenVR-SpaceCalibrator-AutoChaperone/releases">Download for Windows x64</a>　/　<a href="https://github.com/GeniusX1aoHai/OpenVR-SpaceCalibrator-AutoChaperone/issues">Report an issue</a></p>
+  <p>Align SteamVR Chaperone bounds and Lighthouse devices together.</p>
+  <p><a href="README.md">简体中文</a> · <b>English</b>　/　<a href="https://github.com/GeniusX1aoHai/OpenVR-SpaceCalibrator-AutoChaperone/releases">Download Windows x64 installer</a>　/　<a href="https://github.com/GeniusX1aoHai/OpenVR-SpaceCalibrator-AutoChaperone/issues">Report an issue</a></p>
 </div>
 
-**1.5.1-ac.3 · Community preview** — A standalone, unofficial edition based on [Hyblocker v1.5.1](https://github.com/hyblocker/OpenVR-SpaceCalibrator/releases/tag/v1.5.1), adapting [F-19-F’s target-relative Chaperone work](https://github.com/F-19-F/OpenVR-SpaceCalibrator/tree/1.5.2-chaperone). Not a Steam update. No other Space Calibrator installation is needed.
+**This project relies heavily on AI-assisted development; code readability and safety are not guaranteed.**
 
-With a SLAM headset and Lighthouse devices, controllers may line up after a recenter while SteamVR walls remain in the wrong place. Save a verified room relative to the target tracking space. After calibration, the new transform places the room back in the reference space. This does **not** read or change a native headset Guardian or draw new walls.
+**1.5.1-ac.3 · Community test build** — Based on [Hyblocker v1.5.1](https://github.com/hyblocker/OpenVR-SpaceCalibrator/releases/tag/v1.5.1), porting [F-19-F’s room alignment approach](https://github.com/F-19-F/OpenVR-SpaceCalibrator/tree/1.5.2-chaperone).
+
+When using a SLAM headset with Lighthouse controllers and trackers, after the headset recenters, the devices may already be calibrated while the SteamVR Chaperone walls remain in the old position. This version saves your verified room in the target tracking space; on the next calibration, it restores the room origin, orientation and bounds according to the new tracking transform. It does **not** read or modify the headset’s native Guardian, nor does it automatically draw new bounds.
 
 > [!WARNING]
-> This app changes the live SteamVR standing origin, collision bounds and play area. Keep native safety boundaries on. Stay in a clear area until you have verified the real walls and floor. Disable automatic alignment before moving base stations or changing rooms; run Room Setup and save again. Never rely on this app as your only safety boundary.
+> This software modifies the live SteamVR standing origin, Chaperone bounds and play area. Keep the headset’s native safety boundaries enabled. Stay in a safe position during calibration and waiting; verify the real walls and floor before moving. After moving base stations or changing rooms, disable Auto-align first, then re-run setup, verify and save the room. Do not rely on this software as your only safety measure.
 
-## Install and calibrate
+## Installation and first use
 
-1. Open [Releases](https://github.com/GeniusX1aoHai/OpenVR-SpaceCalibrator-AutoChaperone/releases) → **Assets** and download `SpaceCalibrator-AutoChaperone-1.5.1-ac.3-Setup.exe`, not the source archives. The installer is unsigned. Verify the source and SHA-256.
-2. Back up your previous installer, calibration profile and SteamVR room. Exit SteamVR and Space Calibrator, then uninstall other Space Calibrator editions. Never run two calibration drivers at once. No automatic import from other forks.
-3. Install using the Windows account that runs SteamVR. Run SteamVR at least once before installing. Setup may launch SteamVR; if it times out, exit normally and restart through your usual streaming app. Verify only one calibration driver is enabled.
-4. **One-shot:** choose a reference and target device and move them together. **Continuous:** choose the headset as reference and a tracker rigidly mounted on it as target. Complete a valid calibration first.
-5. Check the real room and floor against the SteamVR bounds. If there are no walls, complete SteamVR Room Setup first. On **Calibration** or **Continuous → Status**, click **Save room**, then optionally enable **Auto-align**.
+1. In [Releases](https://github.com/GeniusX1aoHai/OpenVR-SpaceCalibrator-AutoChaperone/releases), expand **Assets** and download `SpaceCalibrator-AutoChaperone-1.5.1-ac.3-Setup.exe`. The installer is unsigned; verify the source and SHA-256.
+2. **One-shot calibration**: choose the reference and target devices, and move them together following the original steps. **Continuous calibration**: choose the headset as the reference device and a Tracker rigidly mounted on the headset as the target. Complete one valid calibration first.
+3. Confirm SteamVR already has the correct room bounds. If there are no Chaperone bounds, complete SteamVR Room Setup first. Open **Calibration** or **Continuous → Status** and click **Save room**. If needed, enable **Auto-align**.
 
 | Where | Action |
 | --- | --- |
-| Calibration / Continuous → Status | Save room, Apply now, Restore backup and Auto-align. Manual apply works with Auto-align off. |
-| Settings → General | System default / English / Simplified Chinese. Stability delay: 0–10 s, default 2 s. |
-| Continuous → Status / Graphs | Inspect device and room states, live plots, and serial numbers on hover. |
+| Calibration / Continuous → Status | Save room, Apply now, Restore backup, Auto-align. Manual apply works with Auto-align off. |
+| Settings → General | Switch Simplified Chinese / English / Follow system; stability delay can be set to 0–10 s, default 2 s. |
+| Continuous → Status / Graphs | View device and alignment status, live graphs; hover device bars to view serial numbers. |
 
-## Limits and recovery
+## Waiting, compatibility and recovery
 
-- A substantial correction restarts the stability timer. Only continuous room writes wait, not device tracking. Zero disables the extra delay. Manual and one-shot updates bypass it.
-- Room alignment requires scale 1. Legacy automatic paste is suppressed during Auto-align. Applying a room may replace Space Drag or Standable floor offsets. Make any necessary adjustments afterwards.
-- **Restore backup** disables automatic alignment and attempts to restore the snapshot before the last actual room write. This is not a full SteamVR backup. If recovery or verification fails, stop moving and recheck the room or run Room Setup again.
-- Restore the room you want to keep before uninstalling. Close SteamVR and uninstall in Windows Settings. Preferences remain. Reinstall any previous edition separately.
-- Tested on a limited number of setups, not guaranteed on every headset or driver combination. Redact serial numbers, account names and room data before reporting issues.
+- Waiting only delays room writes during continuous calibration, not device tracking. A significant calibration change restarts the timer. Set to 0 to disable the extra wait; one-shot calibration and manual apply do not consider this delay.
+- Room alignment requires 1× space scale. When Auto-align is enabled, the original automatic paste is paused. Applying a room may overwrite SteamVR room settings modified by OpenVR-AdvancedSettings-Space Drag, Standable, etc.; if needed, adjust after alignment.
+- **Restore backup** disables Auto-align and attempts to restore the room before the last actual write. It is not a full SteamVR backup. If restoration or verification fails, stop moving and recheck the room or run SteamVR Room Setup.
+- Before uninstalling, restore the room you want to keep, then exit SteamVR and uninstall via Windows “Installed apps”. Personal settings are kept by default. To switch back to another version, reinstall it yourself.
+- There is some feedback from mixed-tracking environments, but compatibility is not guaranteed for all device combinations. When reporting issues, redact serial numbers, usernames and room data.
 
-## Development and credits
+## Development and license
 
-[Build and design notes](BUILD.md) · [Pinned dependencies](DEPENDENCIES.md) · [Changes](CHANGELOG.md)
+[Build and algorithm notes](BUILD.md) · [Dependency versions](DEPENDENCIES.md) · [Changelog](CHANGELOG.md)
 
-Thanks to [Justin Li / pushrax](https://github.com/pushrax/OpenVR-SpaceCalibrator), [Hyblocker and contributors](https://github.com/hyblocker/OpenVR-SpaceCalibrator), [F-19-F](https://github.com/F-19-F/OpenVR-SpaceCalibrator) and the continuous calibration community. The main project uses the [MIT license](LICENSE). [Third-party terms](assets/ac/THIRD-PARTY.txt) and [font license](assets/ac/Chinese-LICENSE.txt) apply separately. No upstream endorsement is implied.
+Thanks to [Justin Li / pushrax](https://github.com/pushrax/OpenVR-SpaceCalibrator), [Hyblocker and contributors](https://github.com/hyblocker/OpenVR-SpaceCalibrator), [F-19-F](https://github.com/F-19-F/OpenVR-SpaceCalibrator) and the continuous calibration community. The main code uses the [MIT license](LICENSE); third-party libraries and fonts are distributed under their [respective terms](assets/ac/THIRD-PARTY.txt) and [OFL](assets/ac/Chinese-LICENSE.txt). This project is an independent, unofficial edition.

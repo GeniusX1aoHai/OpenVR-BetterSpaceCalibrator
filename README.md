@@ -7,7 +7,7 @@
 
 **本项目强烈依赖AI辅助开发，不保证代码可读性与安全性**
 
-**1.5.1-ac.3 · 社区测试版**　基于 [Hyblocker v1.5.1](https://github.com/hyblocker/OpenVR-SpaceCalibrator/releases/tag/v1.5.1)，移植 [F-19-F](https://github.com/F-19-F/OpenVR-SpaceCalibrator/tree/1.5.2-chaperone) 的房间对齐思路。独立安装，不是 Steam 官方更新，也不需要先装其他 Space Calibrator。
+**1.5.1-ac.3 · 社区测试版**　基于 [Hyblocker v1.5.1](https://github.com/hyblocker/OpenVR-SpaceCalibrator/releases/tag/v1.5.1)，移植 [F-19-F](https://github.com/F-19-F/OpenVR-SpaceCalibrator/tree/1.5.2-chaperone) 的房间对齐思路。
 
 使用 SLAM 头显配合 Lighthouse 手柄和追踪器时，头显重新定位后，设备可能已经校准，SteamVR 的导护墙却还在旧位置。本版把你核对过的房间保存在目标追踪空间中；下次校准时，按新的追踪变换恢复房间原点、方向和边界。**不读取或改写头显原生 Guardian，也不自动绘制新边界。**
 

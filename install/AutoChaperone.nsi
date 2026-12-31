@@ -1,12 +1,14 @@
 ﻿Unicode true
 !include MUI2.nsh
+!define MUI_ICON "..\src\overlay\SpaceCalibrator.ico"
+!define MUI_UNICON "..\src\overlay\SpaceCalibrator.ico"
 !include LogicLib.nsh
 !include x64.nsh
 !ifndef BUILD_ROOT
 !define BUILD_ROOT "..\bin"
 !endif
 !ifndef OUT_FILE
-!define OUT_FILE "SpaceCalibrator-AutoChaperone-1.5.1-ac.3-Setup.exe"
+!define OUT_FILE "BetterSpaceCalibrator-1.5.1-ac.4-Setup.exe"
 !endif
 !define A "${BUILD_ROOT}\artifacts\Release"
 !define D "${BUILD_ROOT}\driver_01spacecalibrator"
@@ -16,18 +18,18 @@
 !define UN "Software\Microsoft\Windows\CurrentVersion\Uninstall"
 !define KEY "${UN}\SpaceCalibrator.AutoChaperone"
 !define USERKEY "Software\SpaceCalibrator.AutoChaperone.Setup"
-!define TITLE "Space Calibrator - Auto Chaperone 1.5.1-ac.3"
-!define LINK "$SMPROGRAMS\Space Calibrator - Auto Chaperone.lnk"
+!define TITLE "Better Space Calibrator 1.5.1-ac.4"
+!define LINK "$SMPROGRAMS\Better Space Calibrator.lnk"
 Name "${TITLE}"
 OutFile "${OUT_FILE}"
 InstallDir "${ROOT}"
 RequestExecutionLevel admin
 SetCompressor /SOLID lzma
-VIProductVersion 1.5.1.3
+VIProductVersion 1.5.1.4
 VIAddVersionKey ProductName "${TITLE}"
-VIAddVersionKey FileDescription "Unofficial Auto Chaperone Setup (x64)"
-VIAddVersionKey FileVersion "1.5.1.3"
-VIAddVersionKey ProductVersion "1.5.1-ac.3"
+VIAddVersionKey FileDescription "Better Space Calibrator Setup (x64)"
+VIAddVersionKey FileVersion "1.5.1.4"
+VIAddVersionKey ProductVersion "1.5.1-ac.4"
 VIAddVersionKey LegalCopyright "Space Calibrator contributors, MIT"
 !insertmacro MUI_PAGE_WELCOME
 !insertmacro MUI_PAGE_LICENSE "${A}\LICENSE"
@@ -169,10 +171,10 @@ IfFileExists '$vr\drivers\spacecalibrator\.' olddriver
 ClearErrors
 WriteUninstaller '$INSTDIR\Uninstall.exe'
 FileOpen $1 '$INSTDIR\ac-owner.txt' w
-FileWrite $1 'SCAC-1.5.1-ac.3'
+FileWrite $1 'SCAC-1.5.1-ac.4'
 FileClose $1
 WriteRegStr HKLM '${KEY}' 'DisplayName' '${TITLE}'
-WriteRegStr HKLM '${KEY}' 'DisplayVersion' '1.5.1-ac.3'
+WriteRegStr HKLM '${KEY}' 'DisplayVersion' '1.5.1-ac.4'
 WriteRegStr HKLM '${KEY}' 'DisplayIcon' '${APP}'
 WriteRegStr HKLM '${KEY}' 'InstallLocation' '$INSTDIR'
 WriteRegStr HKLM '${KEY}' 'UninstallString' '$\"$INSTDIR\Uninstall.exe$\"'
@@ -211,7 +213,7 @@ FileOpen $1 '$INSTDIR\ac-owner.txt' r
 FileRead $1 $0
 FileClose $1
 IfErrors recovery
-StrCmp $0 'SCAC-1.5.1-ac.3' 0 recovery
+StrCmp $0 'SCAC-1.5.1-ac.4' 0 recovery
 SetOutPath '$INSTDIR'
 !insertmacro probe recovery
 !insertmacro run -removemanifest recovery

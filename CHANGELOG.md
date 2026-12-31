@@ -1,5 +1,10 @@
 # 版本记录 / Changelog
 
+## 1.5.1-ac.4 · Better Space Calibrator
+
+- 新名称和红白圆规标志。保留原来的 OpenVR 标识与保存的校准和房间配置，未修改追踪或导护算法。
+- New display name and red-and-white compass. Existing OpenVR identifiers and saved profiles are preserved. No changes to tracking or Chaperone math.
+
 ## 1.5.1-ac.3 · 社区预览 / Community preview
 
 - 持续校准状态页的图表改用白底、浅灰网格和深色标注。扩大绘图区与房间操作区，压缩设备信息和六个开关。悬停设备可查看追踪系统和序列号。

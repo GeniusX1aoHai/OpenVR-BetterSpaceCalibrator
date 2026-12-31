@@ -1,4 +1,5 @@
-Space Calibrator - Auto Chaperone Edition 1.5.1-ac.3 | Unofficial fork
+Better Space Calibrator 1.5.1-ac.4 | Unofficial fork
+Compass artwork: flat red/white adaptation of the Space Calibrator v1.5.1 icon by upstream contributors.
 MIT software: https://github.com/hyblocker/OpenVR-SpaceCalibrator/tree/v1.5.1
 Room anchoring: https://github.com/F-19-F/OpenVR-SpaceCalibrator/tree/1.5.2-chaperone
 Copyright (c) 2023-2025 Hyblocker and other contributors

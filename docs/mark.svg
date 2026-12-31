@@ -1,4 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" fill="none">
-  <rect x="4" y="4" width="92" height="92" rx="27" fill="#F51316"/>
-  <path d="M50 20 77 35v30L50 80 23 65V35L50 20Zm0 60V50L23 35m27 15 27-15" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="1024" height="1024">
+  <title>Better Space Calibrator — Precision</title>
+  <desc>Flat compass concept adapted from the Space Calibrator mark, Hyblocker v1.5.1 and contributors. Better Space Calibrator edition.</desc>
+  <path d="M250 0 C360 0 414 0 456 44 C500 86 500 140 500 250 C500 360 500 414 456 456 C414 500 360 500 250 500 C140 500 86 500 44 456 C0 414 0 360 0 250 C0 140 0 86 44 44 C86 0 140 0 250 0 Z" fill="#F51316"/>
+  <path d="M167 205 L231 104 L254 118 L191 219 Z" fill="#FFFFFF"/>
+  <path d="M333 205 L269 104 L246 118 L309 219 Z" fill="#FFFFFF"/>
+  <circle cx="250" cy="115" r="33" fill="#FFFFFF"/>
+  <circle cx="250" cy="115" r="12" fill="#F51316"/>
+  <path d="M203 224 L250 163 L297 224 L284 228 L250 188 L216 228 Z" fill="#FFFFFF"/>
+  <path d="M130 290 L169 306 L100 390 L83 379 Z" fill="#FFFFFF"/>
+  <path d="M370 290 L331 306 L400 390 L417 379 Z" fill="#FFFFFF"/>
+  <path d="M91 231 L132 192 C201 260 299 260 368 192 L409 231 C325 326 175 326 91 231 Z" fill="#FFFFFF"/>
+  <path d="M250 310 L250 273" fill="none" stroke="#F51316" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M212 304 L217 282" fill="none" stroke="#F51316" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M176 295 L184 270" fill="none" stroke="#F51316" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M288 304 L283 282" fill="none" stroke="#F51316" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M324 295 L316 270" fill="none" stroke="#F51316" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

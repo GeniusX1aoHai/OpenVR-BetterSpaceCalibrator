@@ -12,6 +12,7 @@
 namespace Light {
 namespace {
 ImFont* fonts[4]{};
+ImTextureID logoTexture{};
 float rise=0;
 float opacity=1;
 V pos(float x,float y){return ImGui::GetWindowPos()+V(x,y+rise);}
@@ -46,7 +47,8 @@ void labelAt(float x,float y,const char* label,Color c,int idx,float maxW) {
 }
 }
 ImFont* font(int i){return fonts[i];}
-void Setup(const std::string& dir) {
+void Setup(const std::string& dir, ImTextureID appIcon) {
+    logoTexture=appIcon;
     auto& io=ImGui::GetIO();io.ConfigWindowsMoveFromTitleBarOnly=true;
     const float sizes[]={18,22,24,30};
     static const ImWchar ranges[]={0x2000,0x206f,0x3000,0x303f,0x3400,0x9fff,0xff00,0xffef,0};
@@ -96,8 +98,9 @@ void Canvas(){
     // Diffuse red reflection behind the translucent navigation surface.
     for(int k=0;k<19;k++)draw()->AddCircleFilled(pos(1070,-44),260.f-10*k,IM_COL32(255,105,110,1),64);
     box(0,0,1200,82,paper,0,.67f);rule(0,82,1200);
-    shadow(34,19,44,44,14);box(34,19,44,44,red,14);glyph(Icon::Room,40,25,32,paper);
-    text(91,14,"Space Calibrator",ink,2);text(92,42,"Auto Chaperone   /   " SPACECAL_VERSION_STRING,secondary,0);
+    shadow(34,19,44,44,14);
+    draw()->AddImage(logoTexture,pos(34,19),pos(78,63));
+    text(91,14,"Better Space Calibrator",ink,2);text(92,42,"Auto Chaperone   /   " SPACECAL_VERSION_STRING,secondary,0);
 }
 void Page(int key){
     static int last=-1;static float age=0;

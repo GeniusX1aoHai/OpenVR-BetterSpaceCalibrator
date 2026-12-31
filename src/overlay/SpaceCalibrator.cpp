@@ -66,7 +66,7 @@ static void HandleCommandLine(LPWSTR lpCmdLine);
 
 static GLFWwindow *glfwWindow = nullptr;
 static vr::VROverlayHandle_t overlayMainHandle = 0, overlayThumbnailHandle = 0;
-static GLuint fboHandle = 0, fboTextureHandle = 0;
+static GLuint fboHandle = 0, fboTextureHandle = 0, appIconTexture = 0;
 static int fboTextureWidth = 0, fboTextureHeight = 0;
 
 static std::string cwd;
@@ -111,7 +111,7 @@ void CreateGLFWWindow()
 	fboTextureWidth = 1200;
 	fboTextureHeight = 800;
 
-	glfwWindow = glfwCreateWindow(fboTextureWidth, fboTextureHeight, "Space Calibrator - Auto Chaperone", nullptr, nullptr);
+	glfwWindow = glfwCreateWindow(fboTextureWidth, fboTextureHeight, "Better Space Calibrator", nullptr, nullptr);
 	if (!glfwWindow)
 		throw std::runtime_error(L("Failed to create window", "无法创建窗口"));
 
@@ -129,7 +129,19 @@ void CreateGLFWWindow()
 	std::string iconPath = cwd;
 	iconPath += "\\taskbar_icon.png";
 	images[0].pixels = stbi_load(iconPath.c_str(), &images[0].width, &images[0].height, 0, 4);
-	glfwSetWindowIcon(glfwWindow, 1, images);
+	if (!images[0].pixels) throw std::runtime_error("Missing taskbar_icon.png. Reinstall Better Space Calibrator.");
+    glfwSetWindowIcon(glfwWindow, 1, images);
+    // Reuse the same transparent red/white mark in the desktop and dashboard headers.
+    glGenTextures(1, &appIconTexture);
+    glBindTexture(GL_TEXTURE_2D, appIconTexture);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, images[0].width, images[0].height,
+        0, GL_RGBA, GL_UNSIGNED_BYTE, images[0].pixels);
+    glGenerateMipmap(GL_TEXTURE_2D);
+    glBindTexture(GL_TEXTURE_2D, 0);
 	stbi_image_free(images[0].pixels);
 
 #ifdef DEBUG_LOGS
@@ -143,7 +155,7 @@ void CreateGLFWWindow()
 	io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;
 	io.ConfigFlags |= ImGuiConfigFlags_NavEnableGamepad;
 	io.IniFilename = nullptr;
-	Light::Setup(cwd);
+	Light::Setup(cwd, static_cast<ImTextureID>(appIconTexture));
 
 	ImGui_ImplGlfw_InitForOpenGL(glfwWindow, true);
 	ImGui_ImplOpenGL3_Init("#version 330");
@@ -175,13 +187,13 @@ void TryCreateVROverlay()
 		return;
 
 	vr::VROverlayError error = vr::VROverlay()->CreateDashboardOverlay(
-		OPENVR_APPLICATION_KEY, "Space Cal · AC",
+		OPENVR_APPLICATION_KEY, "Better Space Calibrator",
 		&overlayMainHandle, &overlayThumbnailHandle
 	);
 
 	if (error == vr::VROverlayError_KeyInUse)
 	{
-		throw std::runtime_error(L("Another instance of Space Calibrator is already running", "已有一个 Space Calibrator 实例正在运行"));
+		throw std::runtime_error(L("Another instance of Better Space Calibrator is already running", "已有一个 Better Space Calibrator 实例正在运行"));
 	}
 	else if (error != vr::VROverlayError_None)
 	{
@@ -320,7 +332,7 @@ void RunLoop()
 
 					vr::VROverlay()->ShowKeyboardForOverlay(
 						overlayMainHandle, vr::k_EGamepadTextInputModeNormal, vr::k_EGamepadTextInputLineModeSingleLine,
-						unFlags, L("Space Calibrator Overlay", "空间校准面板"), sizeof textBuf, textBuf, 0
+						unFlags, L("Better Space Calibrator Overlay", "空间校准面板"), sizeof textBuf, textBuf, 0
 					);
 					keyboardOpen = true;
 				}
@@ -466,7 +478,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance
 
 	if (!glfwInit())
 	{
-		MessageBoxW(nullptr,Loc::IsChinese()?L"无法初始化 GLFW":L"Failed to initialize GLFW", L"Space Calibrator", MB_ICONERROR);
+		MessageBoxW(nullptr,Loc::IsChinese()?L"无法初始化 GLFW":L"Failed to initialize GLFW", L"Better Space Calibrator", MB_ICONERROR);
 		return 0;
 	}
 
@@ -506,8 +518,10 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance
 
 	}
 
-	if (glfwWindow)
-		glfwDestroyWindow(glfwWindow);
+	if (glfwWindow) {
+        if (appIconTexture) glDeleteTextures(1, &appIconTexture);
+        glfwDestroyWindow(glfwWindow);
+    }
 
 	glfwTerminate();
 	return 0;

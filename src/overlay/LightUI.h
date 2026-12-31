@@ -15,7 +15,7 @@ constexpr Color ink=IM_COL32(27,31,36,255), secondary=IM_COL32(92,99,109,255),
     track=IM_COL32(241,243,246,255), green=IM_COL32(14,132,70,255), mint=IM_COL32(233,249,240,255);
 enum class Icon { None, Headset, Target, Room, Save, Apply, Restore, Settings, Wave, Check, Speed, Sliders, Back, Stop, Play, Loop, Device, Info, Edit, Trash, Globe, Chart };
 enum class Kind { Normal, Primary, Quiet, Alert, Active, Tab };
-void Setup(const std::string& dir);
+void Setup(const std::string& dir, ImTextureID appIcon);
 void Canvas();
 void Page(int key);
 void EndPage();

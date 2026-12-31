@@ -1,4 +1,4 @@
-﻿Space Calibrator · Auto Chaperone 1.5.1-ac.3 | 非官方实机测试版 / Unofficial test build
+﻿Better Space Calibrator 1.5.1-ac.4 | 非官方实机测试版 / Unofficial test build
 
 1. 请先留好原安装包及校准、SteamVR 房间备份。退出 SteamVR，手动卸载其他 Space Calibrator 版本，不要并用。无需卸载 Virtual Desktop、OpenHouse 或 OVRAS。运行本版安装包后启动 SteamVR，确认只启用一个 Space Calibrator 驱动。首次使用不自动导入其他分支的旧配置。
 2. 先保持头显自身的安全边界可用。清空周围障碍，原地核对 SteamVR 房间边界。没有墙时先在 OVRAS 启用导护，再运行 SteamVR 房间设置。软件不会读取或改写 PICO/Meta 的 Guardian。

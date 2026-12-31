@@ -21,7 +21,7 @@ function(adjust_bin_paths lib)
 	)
 endfunction()
 
-project("SpaceCalibrator")
+project("OpenVR-BetterSpaceCalibrator")
 if(MSVC)
   add_compile_options($<$<COMPILE_LANGUAGE:C,CXX>:/utf-8>)
 endif()

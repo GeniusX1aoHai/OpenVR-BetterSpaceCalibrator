@@ -169,7 +169,7 @@ void Settings() {
         rule(356,504,769);Adjust("scale",552,L("Playspace scale","活动空间缩放"),CalCtx.calibratedScale,1);
         note(359,633,L("Room alignment requires a playspace scale of 1.00.","导护对齐要求活动空间缩放为 1.00。"),753);
     } else {
-        section(356,232,Icon::Room,"Space Calibrator · Auto Chaperone");text(356,282,SPACECAL_VERSION_STRING,secondary);
+        section(356,232,Icon::Info,"Better Space Calibrator · Auto Chaperone");text(356,282,SPACECAL_VERSION_STRING,secondary);
         note(356,346,L("An unofficial edition based on Hyblocker 1.5.1, with target-relative room alignment adapted from F-19-F.","基于 Hyblocker 1.5.1 的非官方版本，移植了 F-19-F 的房间相对对齐功能。"),740);
         rule(356,436,773);text(356,473,L("Contributors","贡献者"),ink,2);
         text(356,526,"Hyblocker   ·   F-19-F   ·   pushrax   ·   bd_   ·   ArcticFox",secondary);

@@ -1,0 +1,8 @@
+Space Calibrator — Auto Chaperone 1.5.1-ac.3 | Unofficial community edition
+
+The complete source for this build (including the MPL-2.0 Eigen files) is available free of charge from the GitHub repository OpenVR-SpaceCalibrator-AutoChaperone which distributed this installer. Select Releases > v1.5.1-ac.3 > Source code (zip), or the matching source archive attached alongside Setup. See LICENSE, THIRD-PARTY.txt and Chinese-LICENSE.txt.
+
+Original project: https://github.com/pushrax/OpenVR-SpaceCalibrator
+Base: https://github.com/hyblocker/OpenVR-SpaceCalibrator/tree/v1.5.1
+Target-relative Chaperone: https://github.com/F-19-F/OpenVR-SpaceCalibrator/tree/1.5.2-chaperone
+Not a Steam release. Not endorsed by upstream projects, Valve or headset vendors.
